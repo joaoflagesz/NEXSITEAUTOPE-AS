@@ -1,0 +1,107 @@
+NEXPARTS CLOUD - VERSÃO FUNCIONANDO
+
+Essa versão foi refeita do zero em HTML + CSS + JavaScript puro.
+Não usa React, não usa build, não precisa npm, não precisa instalar dependência.
+É só subir na Netlify ou abrir por servidor local.
+
+============================
+ORDEM CERTA
+============================
+
+1. Crie um projeto no Supabase.
+2. Supabase > SQL Editor > New Query.
+3. Abra o arquivo supabase.sql.
+4. Copie TUDO e clique em Run.
+5. Supabase > Project Settings > Data API.
+6. Copie:
+   - Project URL
+   - anon public key
+7. Abra config.js.
+8. Cole os dados no lugar certo.
+9. Suba na Netlify os arquivos da pasta.
+10. Acesse o link da Netlify.
+11. Crie conta ou faça login.
+12. Crie o estoque principal.
+
+============================
+ARQUIVOS QUE DEVEM FICAR JUNTOS
+============================
+
+index.html
+style.css
+app.js
+config.js
+supabase.sql
+netlify.toml
+
+Na Netlify, o index.html precisa ficar na raiz do site.
+Se você subir uma pasta por fora e o index ficar dentro dela, pode dar problema.
+
+============================
+CONFIG.JS
+============================
+
+Exemplo correto:
+
+window.NEXPARTS_CONFIG = {
+  SUPABASE_URL: "https://abcdefg.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIs...",
+  APP_NAME: "NexParts Cloud",
+  AGENCY_NAME: "NexSite Agency",
+  AGENCY_INSTAGRAM: "@agencynexsite"
+};
+
+NUNCA coloque service_role_key no config.js.
+Use apenas anon public key.
+
+============================
+SE DER ERRO
+============================
+
+Essa versão NÃO fica em tela preta.
+Ela mostra o erro na tela ou em aviso amarelo/vermelho.
+
+Erros comuns:
+
+1. Configuração incompleta
+   - Você não colou URL/chave no config.js.
+
+2. Invalid API key
+   - Chave errada. Pegue a anon public key.
+
+3. relation "parts" does not exist
+   - Você não rodou o supabase.sql inteiro.
+
+4. Bucket not found
+   - O SQL não criou o bucket part-photos. Rode o supabase.sql de novo.
+
+5. Email not confirmed
+   - Confirme no email ou desative confirmação no Supabase > Authentication > Providers > Email.
+
+6. Não salva foto
+   - Confirme se existe o bucket part-photos no Supabase > Storage.
+
+============================
+NETLIFY
+============================
+
+Suba a pasta completa ou arraste todos os arquivos para Deploy manually.
+O site precisa abrir direto no index.html.
+
+Depois de subir:
+Supabase > Authentication > URL Configuration:
+- Site URL: coloque o link da Netlify
+- Redirect URLs: coloque o link da Netlify também
+
+============================
+LOCAL
+============================
+
+Se quiser testar no computador, não abra clicando direto no index.html.
+Use Live Server no VS Code ou rode:
+
+python -m http.server 5500
+
+Depois acesse:
+
+http://localhost:5500
